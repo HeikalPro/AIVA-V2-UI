@@ -182,12 +182,12 @@ export function WidgetCustomizationPage() {
             <TabsContent value="appearance">
               <FormSection title="Branding" description="Header title, subtitle, brand colour and logo shown in this account's widget.">
                 <FieldGroup columns={2}>
-                  <Field label="Title" hint='Leave blank to show "GoChat247".'>
+                  <Field label="Title" hint='Leave blank to show "GoAI".'>
                     <Input
                       dir="auto"
                       value={form.brandTitle}
                       onChange={(e) => patch("brandTitle", e.target.value)}
-                      placeholder="GoChat247"
+                      placeholder="GoAI"
                     />
                   </Field>
                   <Field label="Subtitle" hint='Shown after the account name. Blank shows "AI assistant".'>
@@ -221,7 +221,7 @@ export function WidgetCustomizationPage() {
                       onChange={(hex) => patch("brandAccent", hex)}
                     />
                   </Field>
-                  <Field label="Logo URL" hint="Square PNG or SVG. Blank shows the GoChat247 logo.">
+                  <Field label="Logo URL" hint="Square PNG or SVG. Blank shows the GoAI logo.">
                     <Input
                       type="url"
                       value={form.brandLogoUrl}

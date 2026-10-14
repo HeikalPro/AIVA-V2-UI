@@ -263,9 +263,9 @@ export function WidgetPreview({
   const [previewType, setPreviewType] = useState<CalculatorTypeKey | null>(null);
 
   const accent = accentShades(accentColor || DEFAULT_WIDGET_ACCENT);
-  const previewTitle = title.trim() || "GoChat247";
+  const previewTitle = title.trim() || "GoAI";
   const previewSubtitle = subtitle.trim() || "AI assistant";
-  const logo = logoUrl.trim() || "/GoChat247_blue_transparent.png";
+  const logo = logoUrl.trim() || "/GoAI_mark.png";
 
   const productLabel = (key: CalculatorTypeKey) => calculator.products[key]?.label.trim() || defaultCalculatorLabel(key);
 

@@ -30,7 +30,7 @@ export function AuthShell({ title, subtitle, children }: AuthShellProps) {
           <div className="flex items-center gap-2.5">
             {/* Light tile keeps the blue mark legible in dark mode. */}
             <span className="theme-light inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-lg border border-border bg-surface">
-              <img src="/GoChat247_blue_transparent.png" alt="GoChat247" className="h-9 w-9 object-contain" />
+              <img src="/GoAI_mark.png" alt="GoAI" className="h-9 w-9 object-contain" />
             </span>
             <span className="text-xl font-semibold tracking-tight text-foreground">AIVA</span>
           </div>
@@ -45,7 +45,7 @@ export function AuthShell({ title, subtitle, children }: AuthShellProps) {
           {children}
         </div>
 
-        <p className="mt-6 text-center text-xs text-subtle-foreground">GoChat247 · AIVA</p>
+        <p className="mt-6 text-center text-xs text-subtle-foreground">GoAI · AIVA</p>
       </div>
     </div>
   );

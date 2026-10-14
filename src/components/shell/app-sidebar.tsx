@@ -57,11 +57,11 @@ export function useNavSections(): Section[] {
   }, [user]);
 }
 
-/** The GoChat247 mark on a light tile so it stays legible in dark mode. */
+/** The GoAI mark on a light tile so it stays legible in dark mode. */
 function BrandMark() {
   return (
     <span className="theme-light inline-flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border bg-surface">
-      <img src="/GoChat247_blue_transparent.png" alt="" className="h-7 w-7 object-contain" />
+      <img src="/GoAI_mark.png" alt="" className="h-7 w-7 object-contain" />
     </span>
   );
 }

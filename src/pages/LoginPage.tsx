@@ -48,7 +48,7 @@ export function LoginPage() {
   }
 
   return (
-    <AuthShell title="Sign in" subtitle="Use your GoChat247 username and password.">
+    <AuthShell title="Sign in" subtitle="Use your username and password.">
       <form onSubmit={handleSubmit} className="space-y-4">
         <LoginEmailField localPart={emailLocal} onLocalPartChange={setEmailLocal} autoFocus />
 

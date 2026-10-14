@@ -63,7 +63,7 @@ export function useDownloadRoleReportPdf() {
       const query = params.toString() ? `?${params.toString()}` : "";
       const stamp = new Date().toISOString().slice(0, 10);
       const suffix = accountId != null ? `-account-${accountId}` : "";
-      await apiDownload(`/api/roles/reports/pdf${query}`, `gochat247-role-report${suffix}-${stamp}.pdf`);
+      await apiDownload(`/api/roles/reports/pdf${query}`, `goai-role-report${suffix}-${stamp}.pdf`);
     },
   });
 }
