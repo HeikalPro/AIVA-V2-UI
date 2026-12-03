@@ -1,5 +1,5 @@
 import { useMemo, useState, type FormEvent } from "react";
-import { AlertCircle, Briefcase, Pencil, Plus, Trash2, Users, X } from "lucide-react";
+import { AlertCircle, Briefcase, Layers, Pencil, Plus, Trash2, Users, X } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { formatUserError } from "@/lib/errors";
 import { formatNumber } from "@/lib/format";
@@ -17,6 +17,8 @@ import { EmptyState } from "@/components/data/empty-state";
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { ErrorAlert } from "@/components/shared/ErrorAlert";
 import { CorpusSelect } from "@/components/shared/CorpusSelect";
+import { CreateKnowledgeBaseDialog } from "@/components/knowledge-base/CreateKnowledgeBaseDialog";
+import { KnowledgeBaseQueuesDialog } from "@/components/knowledge-base/KnowledgeBaseQueuesDialog";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -100,6 +102,8 @@ export function AccountsPage() {
   const [membersError, setMembersError] = useState<string | null>(null);
   const [editing, setEditing] = useState<Account | null>(null);
   const [deleteId, setDeleteId] = useState<number | null>(null);
+  const [createKbOpen, setCreateKbOpen] = useState(false);
+  const [manageKbId, setManageKbId] = useState<string | null>(null);
   const [form, setForm] = useState({
     organization_id: "",
     name: "",
@@ -249,11 +253,12 @@ export function AccountsPage() {
         corpus_id: form.corpus_id || null,
         llm_config_id: form.llm_config_id ? Number(form.llm_config_id) : null,
         status: form.status,
-        widget_features: widgetFeaturesFromForm(
-          form.calculator_enabled,
-          form.calculator_types,
-          form.calculator_products,
-        ),
+        // The backend replaces widget_features wholesale and this form only edits the calculator,
+        // so carry the account's other widget settings (branding, KB queue buttons, locations) over.
+        widget_features: {
+          ...(editing?.widget_features ?? {}),
+          ...widgetFeaturesFromForm(form.calculator_enabled, form.calculator_types, form.calculator_products),
+        },
       };
       if (editing) {
         await updateAccount.mutateAsync({ id: editing.id, body });
@@ -351,6 +356,12 @@ export function AccountsPage() {
       (a) => [
         { label: "Edit", icon: Pencil, onSelect: () => openEdit(a) },
         { label: "Members", icon: Users, hidden: !isSuperAdmin, onSelect: () => openMembers(a) },
+        {
+          label: "Knowledge base queues",
+          icon: Layers,
+          hidden: !isSuperAdmin || !a.corpus_id,
+          onSelect: () => setManageKbId(a.corpus_id ?? null),
+        },
         {
           label: "Delete",
           icon: Trash2,
@@ -564,6 +575,24 @@ export function AccountsPage() {
                     </Select>
                   </Field>
                 </FieldGroup>
+                {isSuperAdmin && (
+                  <div className="flex flex-wrap gap-2">
+                    <Button type="button" variant="outline" size="sm" onClick={() => setCreateKbOpen(true)}>
+                      <Plus aria-hidden="true" className="h-4 w-4" />
+                      New knowledge base
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      disabled={!form.corpus_id}
+                      onClick={() => setManageKbId(form.corpus_id || null)}
+                    >
+                      <Layers aria-hidden="true" className="h-4 w-4" />
+                      Manage queues
+                    </Button>
+                  </div>
+                )}
               </FormSection>
 
               <FormSection title="Installment calculator">
@@ -692,6 +721,18 @@ export function AccountsPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      {/* ---- knowledge bases (Super Admin); siblings of the account dialog, never inside its <form> ---- */}
+      <CreateKnowledgeBaseDialog
+        open={createKbOpen}
+        onOpenChange={setCreateKbOpen}
+        defaultCopyFrom={form.corpus_id || null}
+        onCreated={(kb) => {
+          setForm((f) => ({ ...f, corpus_id: kb.corpus_id }));
+          if (dialogOpen) toast.info("Save the account to start using the new knowledge base");
+        }}
+      />
+      <KnowledgeBaseQueuesDialog corpusId={manageKbId} onClose={() => setManageKbId(null)} />
 
       <ConfirmDialog
         open={deleteId != null}

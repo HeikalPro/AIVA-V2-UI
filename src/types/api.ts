@@ -59,6 +59,38 @@ export type CorpusSummary = {
   slug: string;
 };
 
+/** One queue of a knowledge base, as chat retrieval sees it. */
+export type KbQueue = {
+  /** Stored by agents' queue access, chat sessions and the widget; never changes. */
+  key: string;
+  label: string;
+  /** Record topics (verticals) this queue searches. Imported documents are not listed here. */
+  topics: string[];
+  /** Documents from Document Import / SharePoint sync this queue searches. */
+  imported_documents: number;
+};
+
+export type KnowledgeBase = CorpusSummary & { queues: KbQueue[] };
+
+export type KbQueueInput = {
+  name: string;
+  /** Empty = one topic named like the queue. */
+  topics?: string[];
+};
+
+export type KnowledgeBaseCreate = {
+  name: string;
+  queues: KbQueueInput[];
+  /** Existing knowledge base whose search settings (embedding endpoint, model, chunking) are copied. */
+  copy_settings_from?: string | null;
+};
+
+export type KbQueueUpdate = {
+  key: string;
+  label?: string;
+  topics?: string[];
+};
+
 export type WidgetInstallmentCalculatorConfig = {
   enabled: boolean;
   types?: ("cash-it" | "instant-approval" | "branches")[];
