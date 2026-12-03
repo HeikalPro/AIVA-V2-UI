@@ -7,6 +7,7 @@ import { useMessageRatings } from "@/hooks/useMessageRatings";
 import { filterRows } from "@/lib/table-filters";
 import { formatUserError } from "@/lib/errors";
 import { formatNumber, formatPercent } from "@/lib/format";
+import { markdownPreview } from "@/lib/markdown";
 import { Page, PageHeading } from "@/components/shell/page";
 import { DataTable, type Column } from "@/components/data/data-table";
 import { EmptyState } from "@/components/data/empty-state";
@@ -168,8 +169,8 @@ export function MessageRatingsPage() {
       header: "Answer",
       truncate: true,
       maxWidth: "26rem",
-      cellTitle: (r) => r.message_text,
-      render: (r) => <span dir="auto">{r.message_text.replace(/\s+/g, " ").trim()}</span>,
+      cellTitle: (r) => markdownPreview(r.message_text),
+      render: (r) => <span dir="auto">{markdownPreview(r.message_text)}</span>,
     },
     {
       key: "feedback",

@@ -14,6 +14,7 @@ import {
   sendMessageStream,
 } from "@/hooks/useChat";
 import { useChatQueueAccess, useUpdateSessionQueues } from "@/hooks/useKbQueues";
+import { AssistantMarkdown } from "@/components/chat/AssistantMarkdown";
 import { QueueSelector } from "@/components/chat/QueueSelector";
 import { ErrorAlert } from "@/components/shared/ErrorAlert";
 import { Page, PageHeading } from "@/components/shell/page";
@@ -507,7 +508,9 @@ export function ChatPage() {
                           : "border border-border bg-card text-foreground",
                       )}
                     >
-                      {m.text ? (
+                      {m.text && !mine ? (
+                        <AssistantMarkdown text={m.text} />
+                      ) : m.text ? (
                         // One block per line so each line picks its own direction (Arabic / English).
                         <div className="whitespace-pre-wrap [overflow-wrap:anywhere]">
                           {m.text.split(/\r?\n/).map((line, li) => (
