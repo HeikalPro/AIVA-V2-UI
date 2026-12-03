@@ -3,6 +3,7 @@ import { MessageSquareText, ThumbsDown, ThumbsUp, UserRound } from "lucide-react
 import { formatDateTime } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { useSessionMessages } from "@/hooks/useChat";
+import { AssistantMarkdown } from "@/components/chat/AssistantMarkdown";
 import { Badge } from "@/components/ui/badge";
 import { Sheet, SheetBody, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { SkeletonText } from "@/components/ui/skeleton";
@@ -105,12 +106,10 @@ export function FeedbackReviewSheet({ rating, canLoadQuestion, onClose }: Props)
               )}
 
               <Block title="AI answer">
-                <div
-                  dir="auto"
-                  className="max-h-[45vh] overflow-y-auto whitespace-pre-wrap break-words rounded-md border border-border px-3 py-2 text-sm leading-relaxed text-foreground [unicode-bidi:plaintext]"
-                >
-                  {rating.message_text}
-                </div>
+                <AssistantMarkdown
+                  text={rating.message_text}
+                  className="max-h-[45vh] overflow-y-auto rounded-md border border-border px-3 py-2 text-sm leading-relaxed text-foreground"
+                />
               </Block>
 
               <div className="grid gap-4 sm:grid-cols-[10rem_minmax(0,1fr)]">
